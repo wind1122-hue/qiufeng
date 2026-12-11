@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>秋蘴菜苗行｜台中北屯在地優質菜苗・香草盆栽・園藝資材</title>
+  <meta name="description" content="位於台中市北屯區廍子路717號的秋蘴菜苗行，提供四季健壯穴盤菜苗、瓜果苗、香草盆栽與專業種植諮詢，無論專業農友或居家陽台種菜皆歡迎蒞臨選購。" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter, Noto Sans TC, Noto Serif TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+
+  <!-- Tailwind 自訂主題色票與字體設定 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              50: '#f2f8f4',
+              100: '#dfefe5',
+              200: '#c0dfcd',
+              300: '#94c7ac',
+              400: '#62a985',
+              500: '#408c68',
+              600: '#2e7052',
+              700: '#255a43',
+              800: '#1f4836',
+              900: '#193b2d',
+            },
+            earth: {
+              50: '#fbf8f3',
+              100: '#f5efe4',
+              200: '#e9dcc7',
+              500: '#c67d4b',
+              600: '#a96235',
+            },
+            linen: '#FBFBF8',
+          },
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+            serif: ['"Noto Serif TC"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 柔和背景點狀紋理與細部過渡效果 */
+    .bg-botanical-pattern {
+      background-color: #f2f8f4;
+      background-image: radial-gradient(#94c7ac 0.75px, transparent 0.75px);
+      background-size: 24px 24px;
+    }
+    /* 隱藏水平捲動條但保留滑動功能（手機版分類列） */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-linen text-gray-800 font-sans antialiased selection:bg-forest-200 selection:text-forest-900 overflow-x-hidden">
+
+  <!-- =====================================================================
+       頂部導覽列 (Sticky Glassmorphism Header)
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-linen/90 backdrop-blur-md border-b border-forest-100 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-18 py-3">
+        <!-- 品牌 Logo -->
+        <a href="#top" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-2xl bg-forest-800 flex items-center justify-center shadow-sm group-hover:bg-forest-700 transition-colors">
+            <!-- 嫩芽向量圖標 -->
+            <svg class="w-6 h-6 text-forest-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 20h10" />
+              <path d="M10 20c5.5-2.5.8-6.4 3-10" />
+              <path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z" />
+              <path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z" />
+            </svg>
+          </div>
+          <div>
+            <span class="block font-serif text-xl font-bold tracking-wider text-forest-900 leading-none">秋蘴菜苗行</span>
+            <span class="block text-xs text-forest-600 mt-1 tracking-wide">台中北屯・在地專業育苗零售</span>
+          </div>
+        </a>
+
+        <!-- 桌面版導覽連結 -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-600">
+          <a href="#features" class="hover:text-forest-700 transition-colors py-2">關於秋蘴</a>
+          <a href="#catalog" class="hover:text-forest-700 transition-colors py-2">菜苗圖鑑</a>
+          <a href="#recommender" class="hover:text-forest-700 transition-colors py-2">種植小幫手</a>
+          <a href="#reviews" class="hover:text-forest-700 transition-colors py-2">在地口碑</a>
+          <a href="#contact" class="hover:text-forest-700 transition-colors py-2">營業與交通</a>
+        </nav>
+
+        <!-- 右側操作按鈕 -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- 菜苗詢問清單按鈕 -->
+          <button onclick="toggleInquiryDrawer()" class="relative inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-forest-50 hover:bg-forest-100 text-forest-800 text-sm font-semibold transition-colors border border-forest-200 cursor-pointer" aria-label="開啟菜苗詢問清單">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+              <rect x="9" y="3" width="6" height="4" rx="2" />
+              <path d="M9 12h6" />
+              <path d="M9 16h6" />
+            </svg>
+            <span class="hidden sm:inline">詢問清單</span>
+            <span id="inquiryCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold rounded-full bg-earth-500 text-white">0</span>
+          </button>
+
+          <!-- 電話按鈕 (桌面) -->
+          <a href="tel:0424392451" class="hidden lg:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-forest-800 hover:bg-forest-700 text-white text-sm font-semibold shadow-sm transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            04-2439-2451
+          </a>
+
+          <!-- 手機選單按鈕 -->
+          <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl text-gray-700 hover:bg-forest-50 border border-gray-200" aria-label="開啟導覽選單">
+            <svg id="mobileMenuIcon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 手機版展開選單 -->
+      <div id="mobileMenu" class="hidden md:hidden pb-4 pt-2 border-t border-forest-100 space-y-1">
+        <a href="#features" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-base font-medium text-gray-700 hover:bg-forest-50 hover:text-forest-800">關於秋蘴</a>
+        <a href="#catalog" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-base font-medium text-gray-700 hover:bg-forest-50 hover:text-forest-800">當季菜苗圖鑑</a>
+        <a href="#recommender" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-base font-medium text-gray-700 hover:bg-forest-50 hover:text-forest-800">種植小幫手</a>
+        <a href="#reviews" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-base font-medium text-gray-700 hover:bg-forest-50 hover:text-forest-800">在地口碑</a>
+        <a href="#contact" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-base font-medium text-gray-700 hover:bg-forest-50 hover:text-forest-800">營業與交通資訊</a>
+        <a href="tel:0424392451" class="mt-2 flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl bg-forest-800 text-white font-semibold">
+          撥打電話：04-2439-2451
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       Hero 主視覺區塊
+       ===================================================================== -->
+  <section id="top" class="relative overflow-hidden bg-botanical-pattern border-b border-forest-100">
+    <!-- 背景柔和光暈裝飾 -->
+    <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-forest-200/40 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-earth-200/50 blur-3xl"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- 左側文案 -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- 即時營業狀態與評價徽章 -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span id="heroOpenStatus" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-forest-800 border border-forest-200 shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              正在確認營業狀態...
+            </span>
+            <a href="https://maps.app.goo.gl/FZdyoEaF6CzeBWZYA" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition-colors">
+              <span>★ 4.4</span>
+              <span class="text-amber-600/80">(Google 62 則好評)</span>
+            </a>
+          </div>
+
+          <h1 class="font-serif text-3xl sm:text-5xl lg:text-[3.25rem] font-bold text-forest-900 leading-tight tracking-tight">
+            從一株健壯好苗開始，<br />
+            <span class="text-forest-600">種出餐桌上的安心豐收</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-2xl">
+            座落於台中北屯廍子路，<strong>秋蘴菜苗行</strong>深耕在地，嚴選根系飽滿、適應中部氣候的四季穴盤菜苗、瓜果苗與香草盆栽。無論您是專業農友、假日農園主，或是剛起步的陽台種菜新手，我們都樂意為您挑選最適合的品種與栽培建議。
+          </p>
+
+          <!-- 主要行動呼籲按鈕 -->
+          <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+            <a href="#catalog" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-forest-800 hover:bg-forest-700 text-white font-semibold shadow-md shadow-forest-900/10 transition-all hover:-translate-y-0.5">
+              <span>瀏覽當季菜苗圖鑑</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="https://maps.app.goo.gl/FZdyoEaF6CzeBWZYA" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white hover:bg-earth-50 text-forest-900 font-semibold border border-forest-200 shadow-sm transition-all">
+              <svg class="w-4 h-4 text-earth-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>Google 地圖導航</span>
+            </a>
+          </div>
+
+          <!-- 門市快速資訊條 -->
+          <div class="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm text-gray-600 border-t border-forest-200/70">
+            <div class="flex items-center gap-2">
+              <span class="text-forest-600 font-bold">📍</span>
+              <span>台中市北屯區廍子路 717 號</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-forest-600 font-bold">🕖</span>
+              <span>週一至六 07:30–17:30</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-forest-600 font-bold">☀️</span>
+              <span>週日 07:30–12:00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側視覺卡片：季節農事看板（原創向量植栽插畫） -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-3xl bg-white p-6 sm:p-8 shadow-xl shadow-forest-900/5 border border-forest-100">
+            <!-- 裝飾角落標籤 -->
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-earth-100 text-earth-600 text-xs font-bold mb-5">
+              <span>🌿</span>
+              <span id="currentSeasonBadge">當季推薦種植清單</span>
+            </div>
+
+            <!-- 精緻溫室與菜苗向量主圖 -->
+            <div class="rounded-2xl bg-gradient-to-br from-forest-50 via-emerald-50/50 to-earth-50 p-6 mb-6 flex items-center justify-center border border-forest-100">
+              <svg class="w-full max-w-[280px] h-auto" viewBox="0 0 320 210" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="菜苗穴盤與嫩芽插畫">
+                <!-- 溫暖陽光 -->
+                <circle cx="265" cy="42" r="24" fill="#FDE68A" opacity="0.8"/>
+                <circle cx="265" cy="42" r="15" fill="#FBBF24" opacity="0.9"/>
+                <!-- 遠山與溫室線條 -->
+                <path d="M20 140 Q90 85 165 130 T300 125 L300 170 L20 170 Z" fill="#D1FAE5" opacity="0.6"/>
+                <!-- 穴盤底座 -->
+                <rect x="42" y="138" width="236" height="44" rx="12" fill="#255A43"/>
+                <rect x="52" y="146" width="216" height="12" rx="6" fill="#193B2D"/>
+                <!-- 三格培養土 -->
+                <ellipse cx="95" cy="144" rx="28" ry="8" fill="#5C4033"/>
+                <ellipse cx="160" cy="144" rx="28" ry="8" fill="#5C4033"/>
+                <ellipse cx="225" cy="144" rx="28" ry="8" fill="#5C4033"/>
+                <!-- 左苗：葉菜 -->
+                <path d="M95 144 C95 120 95 112 95 102" stroke="#408C68" stroke-width="4" stroke-linecap="round"/>
+                <path d="M95 118 C75 112 68 95 76 86 C86 85 95 98 95 112" fill="#62A985"/>
+                <path d="M95 112 C113 105 122 88 112 80 C102 80 95 94 95 108" fill="#408C68"/>
+                <!-- 中苗：主體大嫩芽 -->
+                <path d="M160 144 C160 112 160 95 160 76" stroke="#2E7052" stroke-width="5" stroke-linecap="round"/>
+                <path d="M160 108 C130 100 122 72 135 60 C150 60 160 80 160 100" fill="#408C68"/>
+                <path d="M160 98 C190 90 198 62 185 50 C170 50 160 70 160 90" fill="#2E7052"/>
+                <circle cx="160" cy="68" r="5" fill="#94C7AC"/>
+                <!-- 右苗：番茄果苗 -->
+                <path d="M225 144 C225 122 225 108 225 96" stroke="#408C68" stroke-width="4" stroke-linecap="round"/>
+                <path d="M225 115 C208 110 202 96 210 88 C218 88 225 99 225 110" fill="#62A985"/>
+                <path d="M225 110 C242 104 248 90 240 82 C232 82 225 94 225 106" fill="#408C68"/>
+                <circle cx="238" cy="112" r="7" fill="#E05A47"/>
+                <circle cx="236" cy="110" r="2" fill="#FCA5A5"/>
+              </svg>
+            </div>
+
+            <!-- 門市重點數據 -->
+            <div class="grid grid-cols-3 gap-3 text-center">
+              <div class="p-3 rounded-2xl bg-linen border border-forest-100">
+                <div class="font-serif text-xl font-bold text-forest-800">50+</div>
+                <div class="text-xs text-gray-500 mt-0.5">四季常備苗種</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-linen border border-forest-100">
+                <div class="font-serif text-xl font-bold text-forest-800">1株可買</div>
+                <div class="text-xs text-gray-500 mt-0.5">散買批發皆宜</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-linen border border-forest-100">
+                <div class="font-serif text-xl font-bold text-earth-600">2018</div>
+                <div class="text-xs text-gray-500 mt-0.5">北屯在地深耕</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       品牌四大特色 (Why Choose Us)
+       ===================================================================== -->
+  <section id="features" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-xs font-bold tracking-widest uppercase text-earth-600">WHY QIUFENG</span>
+      <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-900 mt-2">為什麼台中農友與陽台族都推薦秋蘴？</h2>
+      <p class="text-gray-600 mt-3 text-sm sm:text-base">好的收成始於強健的幼苗，我們用心照顧每一盤菜苗，讓您帶回家輕鬆定植、順利採收。</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- 特色 1 -->
+      <div class="bg-white rounded-3xl p-6 border border-forest-100 shadow-sm hover:shadow-md transition-shadow">
+        <div class="w-12 h-12 rounded-2xl bg-forest-50 text-forest-700 flex items-center justify-center text-2xl mb-4">🌱</div>
+        <h3 class="font-bold text-lg text-forest-900 mb-2">根系健壯・高存活率</h3>
+        <p class="text-sm text-gray-600 leading-relaxed">精選優良穴盤育苗，根團扎實不散土，帶回家移植不傷根，新手也能大幅提升成活率。</p>
+      </div>
+      <!-- 特色 2 -->
+      <div class="bg-white rounded-3xl p-6 border border-forest-100 shadow-sm hover:shadow-md transition-shadow">
+        <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center text-2xl mb-4">☀️</div>
+        <h3 class="font-bold text-lg text-forest-900 mb-2">順應節氣・品種齊全</h3>
+        <p class="text-sm text-gray-600 leading-relaxed">依照台中氣候與節氣替換當季最適合種植的葉菜、瓜果、蔥蒜與香草苗，不怕買錯季節。</p>
+      </div>
+      <!-- 特色 3 -->
+      <div class="bg-white rounded-3xl p-6 border border-forest-100 shadow-sm hover:shadow-md transition-shadow">
+        <div class="w-12 h-12 rounded-2xl bg-earth-100 text-earth-600 flex items-center justify-center text-2xl mb-4">👩‍🌾</div>
+        <h3 class="font-bold text-lg text-forest-900 mb-2">親切解答・免費諮詢</h3>
+        <p class="text-sm text-gray-600 leading-relaxed">不確定陽台日照夠不夠、該用多大花盆或怎麼施肥？現場親切提供實戰種植建議。</p>
+      </div>
+      <!-- 特色 4 -->
+      <div class="bg-white rounded-3xl p-6 border border-forest-100 shadow-sm hover:shadow-md transition-shadow">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-2xl mb-4">🪴</div>
+        <h3 class="font-bold text-lg text-forest-900 mb-2">散買批發・資材齊備</h3>
+        <p class="text-sm text-gray-600 leading-relaxed">無論家庭陽台少量選購幾株，或農園大量預訂穴盤，店內亦備有基礎盆栽與種植用品。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       互動式當季菜苗圖鑑 (Interactive Seedling Catalog)
+       ===================================================================== -->
+  <section id="catalog" class="py-16 sm:py-20 bg-white border-y border-forest-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold tracking-widest uppercase text-earth-600">SEASONAL CATALOG</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-900 mt-1">常備與當季菜苗圖鑑</h2>
+          <p class="text-sm text-gray-500 mt-1.5">※ 現場苗種依每日氣候與進貨狀況略有調整，大量需求歡迎先致電 04-2439-2451 預留。</p>
+        </div>
+
+        <!-- 關鍵字搜尋框 -->
+        <div class="relative w-full md:w-72">
+          <input
+            type="text"
+            id="catalogSearch"
+            oninput="renderCatalog()"
+            placeholder="搜尋菜苗（如：高麗菜、番茄、迷迭香）"
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-linen border border-forest-200 text-sm focus:outline-none focus:ring-2 focus:ring-forest-500 focus:border-forest-500"
+          />
+          <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 分類頁籤 (手機可水平滑動) -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-6" id="categoryTabs">
+        <button onclick="setCategory('all')" data-cat="all" class="cat-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold bg-forest-800 text-white transition-colors cursor-pointer">全部品項</button>
+        <button onclick="setCategory('leafy')" data-cat="leafy" class="cat-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold bg-linen text-gray-700 hover:bg-forest-50 border border-forest-100 transition-colors cursor-pointer">🥬 葉菜類</button>
+        <button onclick="setCategory('fruit')" data-cat="fruit" class="cat-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold bg-linen text-gray-700 hover:bg-forest-50 border border-forest-100 transition-colors cursor-pointer">🍅 瓜果茄科</button>
+        <button onclick="setCategory('root')" data-cat="root" class="cat-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold bg-linen text-gray-700 hover:bg-forest-50 border border-forest-100 transition-colors cursor-pointer">🧅 根莖與辛香</button>
+        <button onclick="setCategory('herb')" data-cat="herb" class="cat-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold bg-linen text-gray-700 hover:bg-forest-50 border border-forest-100 transition-colors cursor-pointer">🌿 香草盆栽</button>
+        <button onclick="setCategory('supply')" data-cat="supply" class="cat-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold bg-linen text-gray-700 hover:bg-forest-50 border border-forest-100 transition-colors cursor-pointer">🪴 栽培資材</button>
+      </div>
+
+      <!-- 動態生成的菜苗卡片格線 -->
+      <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+        <!-- 由 JavaScript 渲染 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       互動式「陽台＆農園種植小幫手」 (Planting Recommender)
+       ===================================================================== -->
+  <section id="recommender" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="rounded-3xl bg-forest-900 text-white p-6 sm:p-10 lg:p-12 shadow-xl relative overflow-hidden">
+      <!-- 背景裝飾圓 -->
+      <div class="pointer-events-none absolute -right-20 -bottom-20 w-72 h-72 rounded-full bg-forest-700/50 blur-2xl"></div>
+
+      <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5 space-y-4">
+          <span class="inline-block px-3 py-1 rounded-full bg-forest-800 text-forest-200 text-xs font-bold tracking-wider">PLANTING HELPER</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold leading-snug">不知道該從哪種菜苗開始？<br />3 秒幫您挑選最適合的品種</h2>
+          <p class="text-forest-200 text-sm leading-relaxed">
+            選擇您的種植環境，我們將依照台中日照與氣候條件，推薦最容易成功的入門好苗。
+          </p>
+
+          <!-- 環境切換按鈕 -->
+          <div class="pt-2 flex flex-wrap gap-2.5" id="envButtons">
+            <button onclick="selectEnvironment('balcony')" data-env="balcony" class="env-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-white text-forest-900 shadow-sm cursor-pointer transition-all">🏙️ 半日照陽台</button>
+            <button onclick="selectEnvironment('farm')" data-env="farm" class="env-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-forest-800 text-forest-100 hover:bg-forest-700 border border-forest-700 cursor-pointer transition-all">🚜 全日照農地/頂樓</button>
+            <button onclick="selectEnvironment('beginner')" data-env="beginner" class="env-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-forest-800 text-forest-100 hover:bg-forest-700 border border-forest-700 cursor-pointer transition-all">🌱 零經驗新手首選</button>
+          </div>
+        </div>
+
+        <!-- 推薦結果呈現區 -->
+        <div class="lg:col-span-7">
+          <div id="recommendResult" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <!-- 由 JavaScript 動態渲染推薦卡片 -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       在地顧客口碑 (Customer Reviews)
+       ===================================================================== -->
+  <section id="reviews" class="py-16 sm:py-20 bg-earth-50/70 border-y border-earth-200/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs font-bold tracking-widest uppercase text-earth-600">LOCAL REVIEWS</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-900 mt-1">在地農友與種菜愛好者的真實肯定</h2>
+        </div>
+        <div class="inline-flex items-center gap-3 bg-white px-4 py-2.5 rounded-2xl border border-earth-200 shadow-sm">
+          <span class="text-2xl font-bold text-amber-500">4.4</span>
+          <div class="text-xs leading-tight">
+            <div class="text-amber-500 text-sm">★★★★☆</div>
+            <div class="text-gray-500">Google 地圖 62 則評論</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-3xl p-6 border border-earth-200/70 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="text-amber-400 text-sm mb-3">★★★★★</div>
+            <p class="text-gray-700 text-sm leading-relaxed">「菜苗種類非常豐富而且都很健康，根系長得很漂亮！老闆跟店員都很親切，問什麼時候種、要怎麼施肥都會耐心說明，買回家種在社區農園幾乎每株都活。」</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
+            <span class="font-semibold text-forest-900">北屯區・陳先生</span>
+            <span>假日農園愛好者</span>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 border border-earth-200/70 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="text-amber-400 text-sm mb-3">★★★★★</div>
+            <p class="text-gray-700 text-sm leading-relaxed">「就在廍子路這邊，開車過來買苗很方便！就算只買幾株小番茄、九層塔回家種陽台也很歡迎，價格實惠公道，假日早上來挑選新鮮菜苗已經變成固定行程了。」</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
+            <span class="font-semibold text-forest-900">太平區・林小姐</span>
+            <span>居家陽台植栽族</span>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 border border-earth-200/70 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="text-amber-400 text-sm mb-3">★★★★★</div>
+            <p class="text-gray-700 text-sm leading-relaxed">「秋冬的高麗菜、花椰菜和大陸妹苗品質都很穩定，穴盤苗帶土好定植。早上七點半就開門，趁天氣涼爽一早買完直接下田種剛剛好！」</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
+            <span class="font-semibold text-forest-900">大坑在地・張大哥</span>
+            <span>資深農友</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       常見問題 (FAQ)
+       ===================================================================== -->
+  <section class="py-16 sm:py-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-10">
+      <span class="text-xs font-bold tracking-widest uppercase text-earth-600">FAQ</span>
+      <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-900 mt-1">買菜苗常見問題</h2>
+    </div>
+
+    <div class="space-y-3" id="faqList">
+      <div class="bg-white rounded-2xl border border-forest-100 overflow-hidden">
+        <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left font-semibold text-forest-900 hover:bg-forest-50/50 transition-colors cursor-pointer">
+          <span>Q1：請問家庭陽台種菜可以只買少少幾株嗎？</span>
+          <span class="faq-icon text-forest-600 text-xl transition-transform">+</span>
+        </button>
+        <div class="faq-content hidden px-5 pb-5 text-sm text-gray-600 leading-relaxed">
+          當然可以！秋蘴菜苗行非常歡迎家庭陽台族與新手散買，不管是 1 株香草盆栽，或是幾株葉菜、番茄苗皆可選購，我們也會協助您搭配合適的品種。
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-forest-100 overflow-hidden">
+        <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left font-semibold text-forest-900 hover:bg-forest-50/50 transition-colors cursor-pointer">
+          <span>Q2：菜苗買回家後，什麼時間定植最好？</span>
+          <span class="faq-icon text-forest-600 text-xl transition-transform">+</span>
+        </button>
+        <div class="faq-content hidden px-5 pb-5 text-sm text-gray-600 leading-relaxed">
+          建議選在<strong>傍晚太陽下山前</strong>或<strong>陰天</strong>進行定植，避免正中午烈日直射造成幼苗脫水萎凋。定植後請立即澆透「定根水」，讓根系與新土壤緊密結合，前 2–3 天保持土壤微濕即可順利開根。
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-forest-100 overflow-hidden">
+        <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left font-semibold text-forest-900 hover:bg-forest-50/50 transition-colors cursor-pointer">
+          <span>Q3：如果需要大量整盤預訂，建議提前多久聯繫？</span>
+          <span class="faq-icon text-forest-600 text-xl transition-transform">+</span>
+        </button>
+        <div class="faq-content hidden px-5 pb-5 text-sm text-gray-600 leading-relaxed">
+          若您需要特定品種的大宗穴盤（例如整盤高麗菜、青花菜或嫁接瓜果苗），建議提前致電 <strong>04-2439-2451</strong> 詢問現貨或預約保留，以免現場售罄白跑一趟。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       營業資訊與交通地圖 (Contact & Map)
+       ===================================================================== -->
+  <section id="contact" class="py-16 sm:py-20 bg-white border-t border-forest-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold tracking-widest uppercase text-earth-600">VISIT US</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-900 mt-1">門市資訊與交通導航</h2>
+        <p class="text-gray-600 mt-2 text-sm">歡迎蒞臨台中北屯廍子路門市親自挑選最新鮮健壯的菜苗！</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <!-- 左側聯絡資訊卡 -->
+        <div class="lg:col-span-5 bg-linen rounded-3xl p-6 sm:p-8 border border-forest-100 flex flex-col justify-between space-y-6">
+          <div class="space-y-5">
+            <!-- 店名與狀態 -->
+            <div class="flex items-center justify-between pb-4 border-b border-forest-200/70">
+              <div>
+                <h3 class="font-serif text-2xl font-bold text-forest-900">秋蘴菜苗行</h3>
+                <p class="text-xs text-gray-500 mt-0.5">種苗零售・盆栽・園藝植栽</p>
+              </div>
+              <span id="contactOpenStatus" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">營業中</span>
+            </div>
+
+            <!-- 地址 -->
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-forest-100 text-forest-800 flex items-center justify-center shrink-0">📍</div>
+              <div class="flex-1">
+                <div class="text-xs font-semibold text-gray-500">門市地址</div>
+                <div class="text-sm sm:text-base font-semibold text-gray-900 mt-0.5">406 臺中市北屯區廍子里廍子路 717 號</div>
+                <button onclick="copyText('406臺中市北屯區廍子里廍子路717號', '已複製門市地址！')" class="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-forest-700 hover:text-forest-900 underline underline-offset-2 cursor-pointer">
+                  點此複製地址
+                </button>
+              </div>
+            </div>
+
+            <!-- 電話 -->
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-forest-100 text-forest-800 flex items-center justify-center shrink-0">📞</div>
+              <div class="flex-1">
+                <div class="text-xs font-semibold text-gray-500">洽詢電話</div>
+                <a href="tel:0424392451" class="block text-base sm:text-lg font-bold text-forest-800 hover:text-forest-600 mt-0.5">04-2439-2451</a>
+                <p class="text-xs text-gray-500 mt-0.5">歡迎來電確認當日現貨苗種</p>
+              </div>
+            </div>
+
+            <!-- 營業時間 -->
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-forest-100 text-forest-800 flex items-center justify-center shrink-0">🕖</div>
+              <div class="flex-1">
+                <div class="text-xs font-semibold text-gray-500">營業時間</div>
+                <ul class="mt-1 space-y-1 text-sm text-gray-800">
+                  <li class="flex justify-between">
+                    <span class="font-medium">週一至週六</span>
+                    <span class="font-semibold text-forest-900">07:30 – 17:30</span>
+                  </li>
+                  <li class="flex justify-between">
+                    <span class="font-medium">週日</span>
+                    <span class="font-semibold text-earth-600">07:30 – 12:00</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- 導航與撥號按鈕 -->
+          <div class="grid grid-cols-2 gap-3 pt-2">
+            <a href="tel:0424392451" class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-forest-800 hover:bg-forest-700 text-white text-sm font-semibold transition-colors">
+              立即撥打
+            </a>
+            <a href="https://maps.app.goo.gl/FZdyoEaF6CzeBWZYA" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-white hover:bg-forest-50 text-forest-900 border border-forest-200 text-sm font-semibold transition-colors">
+              開啟導航 ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- 右側嵌入式 Google 地圖 -->
+        <div class="lg:col-span-7 rounded-3xl overflow-hidden border border-forest-100 shadow-sm min-h-[360px] bg-forest-50 relative">
+          <iframe
+            title="秋蘴菜苗行 Google 地圖位置"
+            src="https://maps.google.com/maps?q=秋蘴菜苗行%20台中市北屯區廍子路717號&t=&z=16&ie=UTF8&iwloc=&output=embed"
+            class="w-full h-full min-h-[360px] border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       頁尾 (Footer)
+       ===================================================================== -->
+  <footer class="bg-forest-900 text-forest-200 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <div class="flex items-center gap-2.5">
+        <span class="font-serif text-lg font-bold text-white">秋蘴菜苗行</span>
+        <span class="text-forest-400">|</span>
+        <span class="text-xs text-forest-300">臺中市北屯區廍子路 717 號</span>
+      </div>
+      <div class="text-xs text-forest-300 text-center sm:text-right">
+        © <span id="footerYear">2026</span> 秋蘴菜苗行. All rights reserved. 順時耕作・安心豐收
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       菜苗詳細栽培指南彈窗 (Seedling Detail Modal)
+       ===================================================================== -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4" onclick="closeDetailModal(event)">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-forest-100 p-6 sm:p-7 relative" onclick="event.stopPropagation()">
+      <button onclick="closeDetailModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center cursor-pointer" aria-label="關閉視窗">✕</button>
+
+      <div class="flex items-center gap-4 mb-4">
+        <div id="modalIcon" class="w-16 h-16 rounded-2xl bg-forest-50 flex items-center justify-center text-4xl shrink-0 border border-forest-100"></div>
+        <div>
+          <span id="modalSeason" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-earth-100 text-earth-600 mb-1"></span>
+          <h3 id="modalTitle" class="font-serif text-2xl font-bold text-forest-900"></h3>
+          <p id="modalSub" class="text-xs text-gray-500 mt-0.5"></p>
+        </div>
+      </div>
+
+      <p id="modalDesc" class="text-sm text-gray-600 leading-relaxed mb-5"></p>
+
+      <!-- 四大栽培指標 -->
+      <div class="grid grid-cols-2 gap-3 mb-5">
+        <div class="p-3 rounded-2xl bg-linen border border-forest-100">
+          <div class="text-xs text-gray-500">☀️ 日照需求</div>
+          <div id="modalSun" class="text-sm font-bold text-forest-900 mt-0.5"></div>
+        </div>
+        <div class="p-3 rounded-2xl bg-linen border border-forest-100">
+          <div class="text-xs text-gray-500">💧 澆水頻率</div>
+          <div id="modalWater" class="text-sm font-bold text-forest-900 mt-0.5"></div>
+        </div>
+        <div class="p-3 rounded-2xl bg-linen border border-forest-100">
+          <div class="text-xs text-gray-500">⏱️ 預計採收</div>
+          <div id="modalHarvest" class="text-sm font-bold text-forest-900 mt-0.5"></div>
+        </div>
+        <div class="p-3 rounded-2xl bg-linen border border-forest-100">
+          <div class="text-xs text-gray-500">⭐ 推薦難度</div>
+          <div id="modalLevel" class="text-sm font-bold text-forest-900 mt-0.5"></div>
+        </div>
+      </div>
+
+      <!-- 實戰栽培小撇步 -->
+      <div class="p-4 rounded-2xl bg-forest-50 border border-forest-100 mb-6">
+        <div class="text-xs font-bold text-forest-800 mb-1">🌿 秋蘴栽培小撇步</div>
+        <p id="modalTip" class="text-sm text-forest-900/90 leading-relaxed"></p>
+      </div>
+
+      <div class="flex gap-3">
+        <button id="modalAddBtn" class="flex-1 py-3 px-4 rounded-xl bg-forest-800 hover:bg-forest-700 text-white font-semibold text-sm transition-colors cursor-pointer">
+          ＋ 加入菜苗詢問清單
+        </button>
+        <button onclick="closeDetailModal()" class="py-3 px-5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold text-sm transition-colors cursor-pointer">
+          關閉
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       側邊抽屜：菜苗詢問清單 (Inquiry List Drawer)
+       ===================================================================== -->
+  <div id="inquiryDrawerBackdrop" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs" onclick="toggleInquiryDrawer()"></div>
+  <aside id="inquiryDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-forest-100 flex items-center justify-between bg-forest-50/60">
+      <div>
+        <h3 class="font-serif text-xl font-bold text-forest-900">我的菜苗詢問清單</h3>
+        <p class="text-xs text-gray-500 mt-0.5">整理想買的品種，來電或到店詢問更快速</p>
+      </div>
+      <button onclick="toggleInquiryDrawer()" class="w-9 h-9 rounded-full bg-white hover:bg-gray-100 border border-gray-200 text-gray-600 flex items-center justify-center cursor-pointer">✕</button>
+    </div>
+
+    <!-- 清單內容區 -->
+    <div id="inquiryItemsList" class="flex-1 overflow-y-auto p-5 space-y-3">
+      <!-- 由 JavaScript 動態渲染 -->
+    </div>
+
+    <!-- 底部操作區 -->
+    <div class="p-5 border-t border-forest-100 bg-linen space-y-2.5">
+      <button onclick="copyInquiryList()" class="w-full py-3 px-4 rounded-xl bg-forest-800 hover:bg-forest-700 text-white font-semibold text-sm transition-colors cursor-pointer">
+        📋 一鍵複製詢問清單文字
+      </button>
+      <div class="grid grid-cols-2 gap-2.5">
+        <a href="tel:0424392451" class="flex items-center justify-center py-2.5 px-3 rounded-xl bg-white hover:bg-forest-50 text-forest-900 border border-forest-200 text-xs font-semibold transition-colors">
+          📞 致電詢問現貨
+        </a>
+        <button onclick="clearInquiryList()" class="py-2.5 px-3 rounded-xl bg-white hover:bg-red-50 text-red-600 border border-gray-200 text-xs font-semibold transition-colors cursor-pointer">
+          清空清單
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       自訂輕提示 Toast (取代 alert)
+       ===================================================================== -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+    <div class="px-5 py-3 rounded-2xl bg-forest-900 text-white text-sm font-medium shadow-xl flex items-center gap-2 border border-forest-700">
+      <span>🌿</span>
+      <span id="toastMessage">已加入清單</span>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JavaScript 互動邏輯與資料庫
+       ===================================================================== -->
+  <script>
+    // ---------------------------------------------------------------------
+    // 1. 菜苗與資材資料庫
+    // ---------------------------------------------------------------------
+    const seedlingsData = [
+      {
+        id: 'cabbage',
+        name: '初秋高麗菜苗',
+        sub: '甘藍類・脆甜飽滿',
+        category: 'leafy',
+        icon: '🥬',
+        season: '秋冬季推薦',
+        env: ['farm'],
+        sun: '全日照（6小時以上）',
+        water: '每日早晚保持微濕',
+        harvest: '定植後約 65–75 天',
+        level: '新手～中階',
+        desc: '台灣餐桌最受歡迎的初秋品種，葉質細嫩清甜，適合台中涼爽秋冬氣候栽培。',
+        tip: '高麗菜需肥量較高，定植前建議先混入有機基肥，結球初期適度追肥並注意菜蟲防護（可搭配防蟲網）。'
+      },
+      {
+        id: 'lettuce',
+        name: '福山萵苣（大陸妹）',
+        sub: '葉菜類・病蟲害少',
+        category: 'leafy',
+        icon: '🥗',
+        season: '秋冬季／涼季推薦',
+        env: ['balcony', 'beginner', 'farm'],
+        sun: '半日照～全日照',
+        water: '土表微乾即澆水',
+        harvest: '定植後約 35–45 天',
+        level: '新手極推薦',
+        desc: '幾乎不長蟲的陽台救星！口感爽脆甘甜，無論清炒或涮火鍋都非常美味。',
+        tip: '株距保留約 20 公分通風更佳；也可從外層大葉逐片剝取採收，延長食用期。'
+      },
+      {
+        id: 'broccoli',
+        name: '青花菜苗（綠花椰）',
+        sub: '十字花科・營養滿分',
+        category: 'leafy',
+        icon: '🥦',
+        season: '秋冬季推薦',
+        env: ['farm'],
+        sun: '全日照',
+        water: '保持土壤濕潤不積水',
+        harvest: '定植後約 60–70 天',
+        level: '中階推薦',
+        desc: '主花球採收後還會持續長出側芽花球，一次種植享受多次採收樂趣。',
+        tip: '花盆種植建議選用 1 尺以上深盆，並確保日照充足，花球才會緊實翠綠。'
+      },
+      {
+        id: 'water-spinach',
+        name: '空心菜／地瓜葉苗',
+        sub: '葉菜類・可重複採收',
+        category: 'leafy',
+        icon: '🌿',
+        season: '春夏季推薦',
+        env: ['balcony', 'beginner', 'farm'],
+        sun: '全日照～半日照',
+        water: '喜水，夏季需勤澆水',
+        harvest: '約 25–30 天即可剪採',
+        level: '新手極推薦',
+        desc: '耐熱好種、生長神速，採收時保留底部 2–3 節就能不斷冒出新嫩葉。',
+        tip: '每次採收後補充少量液態有機肥或氮肥，嫩芽會長得又快又翠綠。'
+      },
+      {
+        id: 'cherry-tomato',
+        name: '玉女／聖女小番茄苗',
+        sub: '茄科果菜・皮薄多汁',
+        category: 'fruit',
+        icon: '🍅',
+        season: '秋冬季推薦',
+        env: ['farm', 'balcony'],
+        sun: '全日照（越多越甜）',
+        water: '見乾見濕，結果期勿過濕',
+        harvest: '定植後約 60–75 天',
+        level: '新手～中階',
+        desc: '居家種植人氣王！看一串串紅通通的小番茄在陽台成熟，成就感十足。',
+        tip: '長高後記得立支柱固定，並適時摘除葉腋多餘的側芽，讓養分集中供給果實。'
+      },
+      {
+        id: 'chili',
+        name: '朝天椒／糯米椒苗',
+        sub: '茄科・料理必備',
+        category: 'fruit',
+        icon: '🌶️',
+        season: '四季皆宜（避嚴寒）',
+        env: ['balcony', 'beginner', 'farm'],
+        sun: '全日照～半日照',
+        water: '排水需良好，忌積水',
+        harvest: '定植後約 55–65 天',
+        level: '新手極推薦',
+        desc: '一株就能結出滿滿辣椒，現採現炒香氣十足，是非常實用的陽台常備苗。',
+        tip: '開花期適度補充磷鉀肥能促進結果；盆土保持疏鬆透氣即可長得茂盛。'
+      },
+      {
+        id: 'cucumber',
+        name: '脆甜小黃瓜苗',
+        sub: '瓜果類・攀爬型',
+        category: 'fruit',
+        icon: '🥒',
+        season: '春秋季推薦',
+        env: ['farm'],
+        sun: '全日照',
+        water: '需水量大，早晚澆透',
+        harvest: '定植後約 45–55 天',
+        level: '中階推薦',
+        desc: '成長快速、結果率高，清脆多汁適合涼拌與沙拉，搭個小棚架即可攀爬生長。',
+        tip: '底部 5 節以內的側芽與幼果建議先摘除，讓主蔓長壯後中後段產量會更驚人。'
+      },
+      {
+        id: 'scallion',
+        name: '四季蔥／珠蔥苗',
+        sub: '辛香根莖・隨剪隨用',
+        category: 'root',
+        icon: '🧅',
+        season: '四季皆宜',
+        env: ['balcony', 'beginner', 'farm'],
+        sun: '半日照～全日照',
+        water: '排水良好，土微乾再澆',
+        harvest: '定植後約 30–40 天',
+        level: '新手極推薦',
+        desc: '煮湯炒菜隨時剪一把，不怕買菜用不完浪費，分蘗力強越種越多。',
+        tip: '種植時可適度培土讓蔥白更修長甜脆，切忌盆底長期積水導致爛根。'
+      },
+      {
+        id: 'radish',
+        name: '白玉蘿蔔／結頭菜苗',
+        sub: '根莖類・秋冬清甜',
+        category: 'root',
+        icon: '🥕',
+        season: '秋冬季推薦',
+        env: ['farm'],
+        sun: '全日照',
+        water: '均勻給水避免裂果',
+        harvest: '定植後約 55–70 天',
+        level: '中階推薦',
+        desc: '台中秋冬必種的清甜好滋味，煮湯燉肉綿密回甘。',
+        tip: '土壤需鬆軟且有足夠深度（至少 25–30 公分），讓塊根能筆直順利膨大。'
+      },
+      {
+        id: 'basil',
+        name: '九層塔／甜羅勒盆栽',
+        sub: '香草類・香氣濃郁',
+        category: 'herb',
+        icon: '🌱',
+        season: '四季皆宜',
+        env: ['balcony', 'beginner'],
+        sun: '半日照～全日照',
+        water: '每日觀察，葉略垂即補水',
+        harvest: '隨時可摘心食用',
+        level: '新手極推薦',
+        desc: '台式料理與義式青醬靈魂！定期摘心修剪不僅有香草吃，還能促進側枝爆盆。',
+        tip: '看見頂端冒出花苞時請直接剪掉，避免植株開花老化，才能一直維持嫩葉香氣。'
+      },
+      {
+        id: 'rosemary',
+        name: '迷迭香／薄荷香草苗',
+        sub: '香草盆栽・驅蚊舒壓',
+        category: 'herb',
+        icon: '🪴',
+        season: '四季皆宜',
+        env: ['balcony', 'beginner'],
+        sun: '明亮通風處／全日照',
+        water: '迷迭香怕濕、薄荷喜濕',
+        harvest: '隨時剪取泡茶入菜',
+        level: '新手友善',
+        desc: '兼具觀賞、泡茶、烤肉入菜與天然香氣，輕鬆打造療癒的陽台香草角落。',
+        tip: '迷迭香務必使用排水透氣的介質，土乾透再澆；薄荷則喜歡涼爽微濕環境。'
+      },
+      {
+        id: 'soil',
+        name: '優質培養土與基礎資材',
+        sub: '園藝資材・定植好幫手',
+        category: 'supply',
+        icon: '🧺',
+        season: '常態供應',
+        env: ['balcony', 'beginner', 'farm'],
+        sun: '依搭配植栽而定',
+        water: '疏鬆透氣保水性佳',
+        harvest: '開袋即用',
+        level: '居家必備',
+        desc: '搭配菜苗一次備齊透氣培養土、盆器與基礎園藝用品，回家馬上就能動手種植。',
+        tip: '現場可依您挑選的菜苗種類，直接向我們詢問適合的花盆尺寸與用土比例。'
+      }
+    ];
+
+    // ---------------------------------------------------------------------
+    // 2. 應用程式狀態管理
+    // ---------------------------------------------------------------------
+    let activeCategory = 'all';
+    let inquiryList = []; // { id, name, qty }
+    let toastTimer = null;
+
+    // ---------------------------------------------------------------------
+    // 3. 營業狀態自動計算 (依台灣時間 UTC+8)
+    // ---------------------------------------------------------------------
+    function updateBusinessStatus() {
+      try {
+        const now = new Date();
+        // 轉換為台北時間
+        const twTime = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Taipei' }));
+        const day = twTime.getDay(); // 0=週日, 1-6=週一至週六
+        const hour = twTime.getHours();
+        const minute = twTime.getMinutes();
+        const currentMinutes = hour * 60 + minute;
+
+        const openMinutes = 7 * 60 + 30; // 07:30
+        const closeMinutes = (day === 0) ? (12 * 60) : (17 * 60 + 30); // 週日 12:00，週一至六 17:30
+
+        const isOpen = currentMinutes >= openMinutes && currentMinutes < closeMinutes;
+        const heroEl = document.getElementById('heroOpenStatus');
+        const contactEl = document.getElementById('contactOpenStatus');
+
+        if (isOpen) {
+          const closeText = day === 0 ? '12:00' : '17:30';
+          heroEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> 目前營業中（今日至 ${closeText}）`;
+          contactEl.textContent = '目前營業中';
+          contactEl.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+        } else {
+          heroEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span> 目前休息中（每日 07:30 營業）`;
+          contactEl.textContent = '目前休息中';
+          contactEl.className = 'px-3 py-1 rounded-full text-xs font-bold bg-gray-200 text-gray-700';
+        }
+
+        // 依月份自動更新季節標語
+        const month = twTime.getMonth() + 1;
+        const seasonBadge = document.getElementById('currentSeasonBadge');
+        if (month >= 10 || month <= 2) {
+          seasonBadge.textContent = '秋冬涼季・高麗菜／番茄／萵苣盛產季';
+        } else if (month >= 3 && month <= 5) {
+          seasonBadge.textContent = '春季暖陽・瓜果／辣椒／香草定植好時機';
+        } else {
+          seasonBadge.textContent = '盛夏耐熱・空心菜／地瓜葉／香草推薦';
+        }
+      } catch (err) {
+        console.error('營業狀態更新失敗:', err);
+      }
+    }
+
+    // ---------------------------------------------------------------------
+    // 4. 菜苗圖鑑渲染與篩選
+    // ---------------------------------------------------------------------
+    function setCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'cat-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold bg-forest-800 text-white transition-colors cursor-pointer';
+        } else {
+          btn.className = 'cat-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold bg-linen text-gray-700 hover:bg-forest-50 border border-forest-100 transition-colors cursor-pointer';
+        }
+      });
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('catalogGrid');
+      const keyword = document.getElementById('catalogSearch').value.trim().toLowerCase();
+
+      const filtered = seedlingsData.filter(item => {
+        const matchCat = activeCategory === 'all' || item.category === activeCategory;
+        const matchKey = !keyword ||
+          item.name.toLowerCase().includes(keyword) ||
+          item.sub.toLowerCase().includes(keyword) ||
+          item.desc.toLowerCase().includes(keyword) ||
+          item.season.toLowerCase().includes(keyword);
+        return matchCat && matchKey;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-12 bg-linen rounded-3xl border border-dashed border-forest-200">
+            <div class="text-3xl mb-2">🌱</div>
+            <p class="text-gray-600 font-medium">找不到符合「${escapeHtml(keyword)}」的品項</p>
+            <p class="text-xs text-gray-400 mt-1">店內現場品種更豐富，歡迎直接來電 04-2439-2451 詢問！</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="group bg-linen hover:bg-white rounded-3xl p-5 border border-forest-100 hover:border-forest-300 hover:shadow-lg hover:shadow-forest-900/5 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div class="w-13 h-13 w-12 h-12 rounded-2xl bg-white border border-forest-100 flex items-center justify-center text-2xl shadow-xs group-hover:scale-105 transition-transform">
+                ${item.icon}
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-earth-100 text-earth-600">
+                ${item.season}
+              </span>
+            </div>
+
+            <h3 class="font-bold text-lg text-forest-900 group-hover:text-forest-700 transition-colors">${item.name}</h3>
+            <div class="text-xs text-forest-600 font-medium mt-0.5 mb-2.5">${item.sub}</div>
+            <p class="text-xs text-gray-600 leading-relaxed line-clamp-2 mb-4">${item.desc}</p>
+
+            <div class="flex flex-wrap gap-1.5 mb-4 text-[11px] text-gray-600">
+              <span class="px-2 py-0.5 rounded-lg bg-white border border-gray-200">☀️ ${item.sun.split('（')[0]}</span>
+              <span class="px-2 py-0.5 rounded-lg bg-white border border-gray-200">⭐ ${item.level}</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 pt-3 border-t border-forest-100/80">
+            <button onclick="openDetailModal('${item.id}')" class="py-2 px-3 rounded-xl bg-white hover:bg-forest-50 text-forest-800 border border-forest-200 text-xs font-semibold transition-colors cursor-pointer">
+              種植要點
+            </button>
+            <button onclick="addToInquiry('${item.id}')" class="py-2 px-3 rounded-xl bg-forest-800 hover:bg-forest-700 text-white text-xs font-semibold transition-colors cursor-pointer">
+              ＋ 加入清單
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // ---------------------------------------------------------------------
+    // 5. 種植小幫手推薦器
+    // ---------------------------------------------------------------------
+    function selectEnvironment(env) {
+      document.querySelectorAll('.env-btn').forEach(btn => {
+        if (btn.dataset.env === env) {
+          btn.className = 'env-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-white text-forest-900 shadow-sm cursor-pointer transition-all';
+        } else {
+          btn.className = 'env-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-forest-800 text-forest-100 hover:bg-forest-700 border border-forest-700 cursor-pointer transition-all';
+        }
+      });
+
+      const matches = seedlingsData.filter(item => item.env.includes(env) && item.category !== 'supply').slice(0, 3);
+      const container = document.getElementById('recommendResult');
+
+      container.innerHTML = matches.map(item => `
+        <div class="bg-forest-800/80 border border-forest-700 rounded-2xl p-4 flex flex-col justify-between hover:bg-forest-800 transition-colors">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-2xl">${item.icon}</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-forest-700 text-forest-100">${item.level}</span>
+            </div>
+            <h4 class="font-bold text-base text-white">${item.name}</h4>
+            <p class="text-xs text-forest-200 mt-1.5 leading-relaxed">${item.harvest}</p>
+          </div>
+          <div class="mt-4 flex gap-2">
+            <button onclick="openDetailModal('${item.id}')" class="flex-1 py-1.5 rounded-lg bg-forest-700 hover:bg-forest-600 text-white text-xs font-medium cursor-pointer transition-colors">看教學</button>
+            <button onclick="addToInquiry('${item.id}')" class="flex-1 py-1.5 rounded-lg bg-earth-500 hover:bg-earth-600 text-white text-xs font-semibold cursor-pointer transition-colors">＋ 記下來</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ---------------------------------------------------------------------
+    // 6. 詳情 Modal 控制
+    // ---------------------------------------------------------------------
+    function openDetailModal(id) {
+      const item = seedlingsData.find(s => s.id === id);
+      if (!item) return;
+
+      document.getElementById('modalIcon').textContent = item.icon;
+      document.getElementById('modalSeason').textContent = item.season;
+      document.getElementById('modalTitle').textContent = item.name;
+      document.getElementById('modalSub').textContent = item.sub;
+      document.getElementById('modalDesc').textContent = item.desc;
+      document.getElementById('modalSun').textContent = item.sun;
+      document.getElementById('modalWater').textContent = item.water;
+      document.getElementById('modalHarvest').textContent = item.harvest;
+      document.getElementById('modalLevel').textContent = item.level;
+      document.getElementById('modalTip').textContent = item.tip;
+
+      const addBtn = document.getElementById('modalAddBtn');
+      addBtn.onclick = () => {
+        addToInquiry(item.id);
+        closeDetailModal();
+      };
+
+      const modal = document.getElementById('detailModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById('detailModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ---------------------------------------------------------------------
+    // 7. 菜苗詢問清單 (側邊抽屜) 邏輯
+    // ---------------------------------------------------------------------
+    function toggleInquiryDrawer() {
+      const drawer = document.getElementById('inquiryDrawer');
+      const backdrop = document.getElementById('inquiryDrawerBackdrop');
+      const isClosed = drawer.classList.contains('translate-x-full');
+
+      if (isClosed) {
+        drawer.classList.remove('translate-x-full');
+        backdrop.classList.remove('hidden');
+        renderInquiryList();
+      } else {
+        drawer.classList.add('translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function addToInquiry(id) {
+      const item = seedlingsData.find(s => s.id === id);
+      if (!item) return;
+
+      const existing = inquiryList.find(i => i.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        inquiryList.push({ id: item.id, name: item.name, icon: item.icon, qty: 1 });
+      }
+
+      updateInquiryBadge();
+      renderInquiryList();
+      showToast(`已將「${item.name}」加入詢問清單`);
+    }
+
+    function updateQty(id, delta) {
+      const idx = inquiryList.findIndex(i => i.id === id);
+      if (idx === -1) return;
+      inquiryList[idx].qty += delta;
+      if (inquiryList[idx].qty <= 0) {
+        inquiryList.splice(idx, 1);
+      }
+      updateInquiryBadge();
+      renderInquiryList();
+    }
+
+    function clearInquiryList() {
+      if (inquiryList.length === 0) {
+        showToast('清單目前已經是空的囉');
+        return;
+      }
+      inquiryList = [];
+      updateInquiryBadge();
+      renderInquiryList();
+      showToast('已清空詢問清單');
+    }
+
+    function updateInquiryBadge() {
+      const total = inquiryList.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('inquiryCountBadge').textContent = total;
+    }
+
+    function renderInquiryList() {
+      const container = document.getElementById('inquiryItemsList');
+      if (inquiryList.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-14 px-4">
+            <div class="text-4xl mb-3">🧺</div>
+            <p class="text-gray-700 font-semibold text-sm">目前還沒有加入任何菜苗</p>
+            <p class="text-xs text-gray-500 mt-1.5 leading-relaxed">瀏覽圖鑑點擊「＋ 加入清單」，就能整理好想買的品種，方便致電或到店快速挑選！</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = inquiryList.map(item => `
+        <div class="flex items-center justify-between p-3.5 rounded-2xl bg-linen border border-forest-100">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">${item.icon}</span>
+            <div>
+              <div class="text-sm font-bold text-forest-900">${item.name}</div>
+              <div class="text-[11px] text-gray-500">預計需求（株／盆／盤）</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="updateQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-white border border-gray-200 hover:bg-gray-100 text-gray-700 font-bold flex items-center justify-center cursor-pointer">−</button>
+            <span class="w-6 text-center text-sm font-bold text-forest-900">${item.qty}</span>
+            <button onclick="updateQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-forest-800 hover:bg-forest-700 text-white font-bold flex items-center justify-center cursor-pointer">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function copyInquiryList() {
+      if (inquiryList.length === 0) {
+        showToast('請先加入想詢問的菜苗品項');
+        return;
+      }
+      const lines = inquiryList.map((item, i) => `${i + 1}. ${item.name} x ${item.qty}`);
+      const text = `【秋蘴菜苗行 - 預計選購詢問清單】\n${lines.join('\n')}\n---\n門市：台中市北屯區廍子路717號｜電話：04-2439-2451`;
+      copyText(text, '已複製詢問清單！可直接貼上或致電詢問');
+    }
+
+    // ---------------------------------------------------------------------
+    // 8. 通用工具函式（相容 iFrame 的剪貼簿複製、Toast、FAQ、手機選單）
+    // ---------------------------------------------------------------------
+    function copyText(text, successMsg) {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showToast(successMsg);
+      } catch (err) {
+        console.error('複製失敗:', err);
+        showToast('複製失敗，請手動選取文字');
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    function toggleFaq(btn) {
+      const content = btn.nextElementSibling;
+      const icon = btn.querySelector('.faq-icon');
+      const isHidden = content.classList.contains('hidden');
+      if (isHidden) {
+        content.classList.remove('hidden');
+        icon.textContent = '−';
+      } else {
+        content.classList.add('hidden');
+        icon.textContent = '+';
+      }
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('hidden');
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    // ---------------------------------------------------------------------
+    // 9. 頁面初始化
+    // ---------------------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('footerYear').textContent = new Date().getFullYear();
+      updateBusinessStatus();
+      renderCatalog();
+      selectEnvironment('balcony');
+    });
+  </script>
+</body>
+</html>
